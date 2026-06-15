@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 628" width="1200" height="628">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0A1628"/>
+      <stop offset="50%" style="stop-color:#132344"/>
+      <stop offset="100%" style="stop-color:#0A1628"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0066FF"/>
+      <stop offset="100%" style="stop-color:#00BCD4"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0066FF;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#0066FF;stop-opacity:0"/>
+    </linearGradient>
+    <filter id="blur1">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="60"/>
+    </filter>
+    <filter id="blur2">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="40"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="628" fill="url(#bg)"/>
+
+  <!-- Ambient glow effects -->
+  <circle cx="300" cy="314" r="300" fill="#0066FF" opacity="0.07" filter="url(#blur1)"/>
+  <circle cx="900" cy="250" r="250" fill="#00BCD4" opacity="0.05" filter="url(#blur1)"/>
+  <circle cx="600" cy="500" r="200" fill="#0066FF" opacity="0.04" filter="url(#blur2)"/>
+
+  <!-- Grid pattern (subtle) -->
+  <g opacity="0.04" stroke="#FFFFFF" stroke-width="0.5">
+    <line x1="200" y1="0" x2="200" y2="628"/>
+    <line x1="400" y1="0" x2="400" y2="628"/>
+    <line x1="600" y1="0" x2="600" y2="628"/>
+    <line x1="800" y1="0" x2="800" y2="628"/>
+    <line x1="1000" y1="0" x2="1000" y2="628"/>
+    <line x1="0" y1="157" x2="1200" y2="157"/>
+    <line x1="0" y1="314" x2="1200" y2="314"/>
+    <line x1="0" y1="471" x2="1200" y2="471"/>
+  </g>
+
+  <!-- Decorative nodes and connections -->
+  <g opacity="0.12">
+    <!-- Connection lines -->
+    <line x1="180" y1="180" x2="320" y2="280" stroke="#0066FF" stroke-width="1"/>
+    <line x1="320" y1="280" x2="280" y2="420" stroke="#0066FF" stroke-width="1"/>
+    <line x1="280" y1="420" x2="160" y2="460" stroke="#00BCD4" stroke-width="1"/>
+    <line x1="900" y1="140" x2="1020" y2="240" stroke="#0066FF" stroke-width="1"/>
+    <line x1="1020" y1="240" x2="1060" y2="380" stroke="#00BCD4" stroke-width="1"/>
+    <line x1="1060" y1="380" x2="940" y2="480" stroke="#0066FF" stroke-width="1"/>
+    <line x1="320" y1="280" x2="900" y2="140" stroke="#0066FF" stroke-width="0.5" stroke-dasharray="4,8"/>
+    <line x1="280" y1="420" x2="940" y2="480" stroke="#00BCD4" stroke-width="0.5" stroke-dasharray="4,8"/>
+    <!-- Nodes -->
+    <circle cx="180" cy="180" r="4" fill="#0066FF"/>
+    <circle cx="320" cy="280" r="5" fill="#0066FF"/>
+    <circle cx="280" cy="420" r="4" fill="#00BCD4"/>
+    <circle cx="160" cy="460" r="3" fill="#00BCD4"/>
+    <circle cx="900" cy="140" r="4" fill="#0066FF"/>
+    <circle cx="1020" cy="240" r="5" fill="#0066FF"/>
+    <circle cx="1060" cy="380" r="4" fill="#00BCD4"/>
+    <circle cx="940" cy="480" r="3" fill="#0066FF"/>
+    <!-- Pulsing halos -->
+    <circle cx="320" cy="280" r="12" fill="none" stroke="#0066FF" stroke-width="1" opacity="0.4"/>
+    <circle cx="1020" cy="240" r="12" fill="none" stroke="#0066FF" stroke-width="1" opacity="0.4"/>
+  </g>
+
+  <!-- Server rack icons (left side) -->
+  <g transform="translate(100, 220)" opacity="0.08">
+    <rect x="0" y="0" width="60" height="80" rx="4" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <line x1="8" y1="20" x2="52" y2="20" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="8" y1="40" x2="52" y2="40" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="8" y1="60" x2="52" y2="60" stroke="#FFFFFF" stroke-width="1"/>
+    <circle cx="46" cy="10" r="3" fill="#00BCD4" opacity="1"/>
+    <circle cx="46" cy="30" r="3" fill="#0066FF" opacity="1"/>
+    <circle cx="46" cy="50" r="3" fill="#00BCD4" opacity="1"/>
+    <circle cx="46" cy="70" r="3" fill="#0066FF" opacity="1"/>
+  </g>
+
+  <!-- Server rack icons (right side) -->
+  <g transform="translate(1040, 260)" opacity="0.08">
+    <rect x="0" y="0" width="60" height="80" rx="4" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <line x1="8" y1="20" x2="52" y2="20" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="8" y1="40" x2="52" y2="40" stroke="#FFFFFF" stroke-width="1"/>
+    <line x1="8" y1="60" x2="52" y2="60" stroke="#FFFFFF" stroke-width="1"/>
+    <circle cx="46" cy="10" r="3" fill="#0066FF" opacity="1"/>
+    <circle cx="46" cy="30" r="3" fill="#00BCD4" opacity="1"/>
+    <circle cx="46" cy="50" r="3" fill="#0066FF" opacity="1"/>
+    <circle cx="46" cy="70" r="3" fill="#00BCD4" opacity="1"/>
+  </g>
+
+  <!-- Top accent line -->
+  <rect x="0" y="0" width="1200" height="4" fill="url(#accent)"/>
+
+  <!-- Badge -->
+  <rect x="462" y="140" width="276" height="32" rx="16" fill="#0066FF" opacity="0.15" stroke="#0066FF" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="600" y="161" text-anchor="middle" fill="#4D9AFF" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">ENTERPRISE IT SOLUTIONS</text>
+
+  <!-- Main headline -->
+  <text x="600" y="240" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="900" letter-spacing="-1">Your Infrastructure,</text>
+  <text x="600" y="300" text-anchor="middle" fill="url(#accent)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="900" letter-spacing="-1">Reimagined.</text>
+
+  <!-- Subheadline -->
+  <text x="600" y="350" text-anchor="middle" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">Data centers. Cloud. Managed services. Custom software.</text>
+  <text x="600" y="376" text-anchor="middle" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">Everything your business needs to scale.</text>
+
+  <!-- CTA Button -->
+  <rect x="430" y="410" width="340" height="54" rx="10" fill="#0066FF"/>
+  <text x="600" y="443" text-anchor="middle" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">Schedule a Free Consultation</text>
+
+  <!-- Stats bar -->
+  <rect x="200" y="500" width="800" height="70" rx="10" fill="#FFFFFF" opacity="0.05"/>
+  <line x1="466" y1="510" x2="466" y2="560" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="733" y1="510" x2="733" y2="560" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+  <text x="333" y="530" text-anchor="middle" fill="#0066FF" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="800">99.99%</text>
+  <text x="333" y="554" text-anchor="middle" fill="#6B7A90" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="500">Uptime SLA</text>
+
+  <text x="600" y="530" text-anchor="middle" fill="#00BCD4" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="800">500+</text>
+  <text x="600" y="554" text-anchor="middle" fill="#6B7A90" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="500">Enterprises Served</text>
+
+  <text x="866" y="530" text-anchor="middle" fill="#0066FF" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="800">24/7</text>
+  <text x="866" y="554" text-anchor="middle" fill="#6B7A90" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="500">Dedicated Support</text>
+
+  <!-- Bottom accent line -->
+  <rect x="0" y="624" width="1200" height="4" fill="url(#accent)"/>
+</svg>

@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+    <title>Welo — Enterprise IT Solutions &amp; Data Center Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --welo-primary: #0066FF;
+            --welo-primary-dark: #0050CC;
+            --welo-primary-light: #EBF2FF;
+            --welo-navy: #0A1628;
+            --welo-navy-mid: #131F35;
+            --welo-gray: #6B7A90;
+            --welo-gray-light: #94A3B8;
+            --welo-light: #F7F9FC;
+            --welo-white: #FFFFFF;
+            --welo-border: #E1E7EF;
+            --welo-green: #00C853;
+            --welo-cyan: #00BCD4;
+            --welo-gradient: linear-gradient(135deg, #0066FF 0%, #00BCD4 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--welo-navy);
+            line-height: 1.6;
+            background: var(--welo-white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--welo-border);
+            padding: 0 2rem;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            text-decoration: none;
+            letter-spacing: -1px;
+            background: var(--welo-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--welo-gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--welo-primary); }
+        .nav-cta {
+            background: var(--welo-primary);
+            color: var(--welo-white) !important;
+            padding: 0.55rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .nav-cta:hover { background: var(--welo-primary-dark); color: var(--welo-white); box-shadow: 0 4px 12px rgba(0,102,255,0.3); }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            background: var(--welo-navy);
+            padding: 7rem 2rem 6rem;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 900px;
+            background: radial-gradient(circle, rgba(0,102,255,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0,188,212,0.4), transparent);
+        }
+        .hero-label {
+            display: inline-block;
+            background: rgba(0,102,255,0.15);
+            color: var(--welo-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: 1px solid rgba(0,102,255,0.25);
+        }
+        .hero h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.15;
+            max-width: 780px;
+            margin: 0 auto 1.5rem;
+            color: var(--welo-white);
+            letter-spacing: -0.5px;
+        }
+        .hero h1 .gradient-text {
+            background: var(--welo-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--welo-gray-light);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+        .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--welo-primary);
+            color: var(--welo-white);
+            box-shadow: 0 4px 16px rgba(0,102,255,0.3);
+        }
+        .btn-primary:hover { background: var(--welo-primary-dark); box-shadow: 0 6px 24px rgba(0,102,255,0.4); transform: translateY(-1px); }
+        .btn-ghost {
+            background: rgba(255,255,255,0.08);
+            color: var(--welo-white);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.14); }
+        .btn-outline {
+            background: transparent;
+            color: var(--welo-primary);
+            border: 2px solid var(--welo-primary);
+        }
+        .btn-outline:hover { background: var(--welo-primary-light); }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            max-width: 960px;
+            margin: -2.5rem auto 0;
+            padding: 0;
+            background: var(--welo-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(10,22,40,0.08);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+        .stat {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            position: relative;
+        }
+        .stat:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20%;
+            height: 60%;
+            width: 1px;
+            background: var(--welo-border);
+        }
+        .stat-num {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: var(--welo-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--welo-gray);
+            margin-top: 0.35rem;
+            font-weight: 500;
+        }
+
+        /* SECTIONS */
+        section { padding: 6rem 2rem; }
+        .section-inner { max-width: 1100px; margin: 0 auto; }
+        .section-label {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--welo-primary);
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.3px;
+        }
+        .section-sub {
+            text-align: center;
+            color: var(--welo-gray);
+            max-width: 580px;
+            margin: 0 auto 3.5rem;
+            font-size: 1.05rem;
+        }
+        .alt-bg { background: var(--welo-light); }
+
+        /* FEATURES */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .feature-card {
+            background: var(--welo-white);
+            border: 1px solid var(--welo-border);
+            border-radius: 14px;
+            padding: 2rem;
+            transition: all 0.25s;
+        }
+        .feature-card:hover {
+            box-shadow: 0 12px 32px rgba(10,22,40,0.07);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+        .feature-icon svg { width: 26px; height: 26px; }
+        .icon-blue { background: #EBF2FF; color: #0066FF; }
+        .icon-cyan { background: #E0F7FA; color: #00838F; }
+        .icon-green { background: #E8F5E9; color: #2E7D32; }
+        .icon-purple { background: #F3E5F5; color: #7B1FA2; }
+        .icon-orange { background: #FFF3E0; color: #E65100; }
+        .icon-indigo { background: #E8EAF6; color: #283593; }
+        .feature-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .feature-card p { color: var(--welo-gray); font-size: 0.9rem; line-height: 1.6; }
+
+        /* CASE STUDIES */
+        .case-studies { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .case-card {
+            background: var(--welo-white);
+            border: 1px solid var(--welo-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.25s;
+        }
+        .case-card:hover {
+            box-shadow: 0 16px 40px rgba(10,22,40,0.08);
+            transform: translateY(-2px);
+        }
+        .case-header {
+            padding: 2rem 2rem 1.5rem;
+        }
+        .case-industry {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        .case-retail .case-industry { background: #FFF3E0; color: #E65100; }
+        .case-health .case-industry { background: #E8F5E9; color: #2E7D32; }
+        .case-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .case-card > p { color: var(--welo-gray); font-size: 0.925rem; padding: 0 2rem; line-height: 1.65; }
+        .case-metrics {
+            display: flex;
+            gap: 0;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--welo-border);
+        }
+        .case-metric {
+            flex: 1;
+            padding: 1.25rem 1.5rem;
+            text-align: center;
+        }
+        .case-metric:not(:last-child) {
+            border-right: 1px solid var(--welo-border);
+        }
+        .case-metric-num {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--welo-primary);
+            letter-spacing: -0.5px;
+        }
+        .case-metric-label {
+            font-size: 0.78rem;
+            color: var(--welo-gray);
+            margin-top: 0.2rem;
+            font-weight: 500;
+        }
+
+        /* SOLUTIONS (replaces pricing) */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .solution-card {
+            border: 1px solid var(--welo-border);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            background: var(--welo-white);
+            transition: all 0.25s;
+            position: relative;
+        }
+        .solution-card:hover {
+            box-shadow: 0 12px 32px rgba(10,22,40,0.07);
+            transform: translateY(-2px);
+        }
+        .solution-card.featured {
+            border-color: var(--welo-primary);
+            box-shadow: 0 0 0 1px var(--welo-primary);
+        }
+        .solution-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--welo-gradient);
+            color: var(--welo-white);
+            padding: 0.3rem 1.25rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .solution-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--welo-primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+        .solution-icon svg { width: 24px; height: 24px; color: var(--welo-primary); }
+        .solution-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 700; }
+        .solution-card > p { color: var(--welo-gray); font-size: 0.88rem; margin-bottom: 1.5rem; line-height: 1.6; }
+        .solution-features {
+            list-style: none;
+            margin: 0 0 2rem;
+        }
+        .solution-features li {
+            padding: 0.45rem 0;
+            font-size: 0.9rem;
+            color: var(--welo-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .solution-features li::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #E8F5E9;
+            flex-shrink: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2300C853'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");
+            background-size: 14px;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .testimonial {
+            background: var(--welo-white);
+            border: 1px solid var(--welo-border);
+            border-radius: 14px;
+            padding: 2rem;
+            transition: all 0.25s;
+        }
+        .testimonial:hover { box-shadow: 0 8px 24px rgba(10,22,40,0.06); }
+        .testimonial-stars {
+            color: #FFB300;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        .testimonial p {
+            color: var(--welo-navy);
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+        .testimonial-footer { display: flex; align-items: center; gap: 0.75rem; }
+        .testimonial-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--welo-white);
+        }
+        .testimonial-author { font-weight: 600; font-size: 0.9rem; }
+        .testimonial-role { font-size: 0.8rem; color: var(--welo-gray); }
+
+        /* CTA */
+        .cta-section {
+            background: var(--welo-navy);
+            color: var(--welo-white);
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,102,255,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .cta-section h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            letter-spacing: -0.3px;
+        }
+        .cta-section p {
+            color: var(--welo-gray-light);
+            max-width: 520px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        /* PARTNERS / TRUST BAR */
+        .trust-bar {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--welo-border);
+        }
+        .trust-bar p {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--welo-gray-light);
+            margin-bottom: 1.5rem;
+        }
+        .trust-logos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            opacity: 0.45;
+        }
+        .trust-logos span {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--welo-navy);
+            letter-spacing: -0.5px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--welo-navy);
+            color: var(--welo-gray-light);
+            padding: 4rem 2rem 2rem;
+            font-size: 0.875rem;
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+        .footer-brand p {
+            color: var(--welo-gray-light);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin-top: 0.75rem;
+        }
+        .footer-col h4 {
+            color: var(--welo-white);
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        .footer-col a {
+            display: block;
+            color: var(--welo-gray-light);
+            text-decoration: none;
+            padding: 0.25rem 0;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: var(--welo-white); }
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 3rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--welo-gray);
+        }
+
+        /* MOBILE */
+        @media (max-width: 1024px) {
+            .features { grid-template-columns: repeat(2, 1fr); }
+            .solutions-grid { grid-template-columns: repeat(2, 1fr); }
+            .case-studies { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { padding: 5rem 1.5rem 4rem; }
+            section { padding: 4rem 1.5rem; }
+            .features { grid-template-columns: 1fr; }
+            .solutions-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .stat:not(:last-child)::after { display: none; }
+            .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="logo">welo</a>
+        <ul class="nav-links">
+            <li><a href="#solutions">Solutions</a></li>
+            <li><a href="#features">Capabilities</a></li>
+            <li><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#testimonials">Customers</a></li>
+            <li><a href="#" class="nav-cta">Contact Sales</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-label">Enterprise IT Solutions</div>
+    <h1>Powering the Infrastructure <span class="gradient-text">Behind Your Business</span></h1>
+    <p>Welo delivers cutting-edge hardware, comprehensive data center services, and innovative IT solutions that empower enterprises to scale, secure, and optimize their operations.</p>
+    <div class="btn-group">
+        <a href="#" class="btn btn-primary">Schedule a Consultation</a>
+        <a href="#" class="btn btn-ghost">Explore Solutions &rarr;</a>
+    </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="stat">
+        <div class="stat-num">95%</div>
+        <div class="stat-label">Customer Satisfaction</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Enterprises Served</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num">99.99%</div>
+        <div class="stat-label">Uptime Guarantee</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Dedicated Support</div>
+    </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+    <p>Trusted by industry leaders across every sector</p>
+    <div class="trust-logos">
+        <span>Fortis Health</span>
+        <span>NovaTech</span>
+        <span>Meridian Retail</span>
+        <span>Apex Financial</span>
+        <span>GreenLeaf</span>
+    </div>
+</div>
+
+<!-- FEATURES / CAPABILITIES -->
+<section id="features">
+    <div class="section-inner">
+        <div style="text-align:center"><span class="section-label">Capabilities</span></div>
+        <h2 class="section-title">End-to-End IT Infrastructure Expertise</h2>
+        <p class="section-sub">From hardware procurement to fully managed data center operations, Welo provides the comprehensive solutions modern enterprises demand.</p>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon icon-blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/></svg>
+                </div>
+                <h3>Data Center Hardware</h3>
+                <p>Enterprise-grade servers, storage arrays, and networking equipment from leading manufacturers, configured and optimized for your workloads.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-cyan">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/></svg>
+                </div>
+                <h3>Cloud &amp; Hybrid Infrastructure</h3>
+                <p>Seamless integration of on-premises and cloud environments, giving you the flexibility to run workloads wherever they perform best.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-green">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+                </div>
+                <h3>Security &amp; Compliance</h3>
+                <p>Multi-layered security architecture with SOC 2, ISO 27001, and HIPAA compliance frameworks built into every solution we deliver.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-purple">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+                </div>
+                <h3>Managed Services</h3>
+                <p>Proactive monitoring, maintenance, and management of your entire IT infrastructure so your team can focus on strategic initiatives.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-orange">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/></svg>
+                </div>
+                <h3>Custom CRM &amp; Software</h3>
+                <p>Tailored CRM implementations and custom software solutions designed to streamline operations and drive measurable business outcomes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-indigo">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                </div>
+                <h3>Disaster Recovery</h3>
+                <p>Comprehensive backup and failover strategies that ensure business continuity with rapid recovery times and zero data loss guarantees.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="case-studies" class="alt-bg">
+    <div class="section-inner">
+        <div style="text-align:center"><span class="section-label">Case Studies</span></div>
+        <h2 class="section-title">Proven Results Across Industries</h2>
+        <p class="section-sub">See how Welo has helped leading organizations transform their operations with tailored IT solutions.</p>
+        <div class="case-studies">
+            <div class="case-card case-retail">
+                <div class="case-header">
+                    <span class="case-industry">Retail</span>
+                    <h3>Transforming Retail Operations</h3>
+                </div>
+                <p>Partnered with a major retail chain to implement a custom CRM solution that unified customer data across 200+ locations, enabling personalized engagement at scale and driving significant revenue growth.</p>
+                <div class="case-metrics">
+                    <div class="case-metric">
+                        <div class="case-metric-num">30%</div>
+                        <div class="case-metric-label">Increase in Sales</div>
+                    </div>
+                    <div class="case-metric">
+                        <div class="case-metric-num">25%</div>
+                        <div class="case-metric-label">Better Retention</div>
+                    </div>
+                </div>
+            </div>
+            <div class="case-card case-health">
+                <div class="case-header">
+                    <span class="case-industry">Healthcare</span>
+                    <h3>Streamlining Healthcare Services</h3>
+                </div>
+                <p>Collaborated with a healthcare provider to develop an integrated patient management system, consolidating records and automating workflows to reduce overhead and elevate the patient experience.</p>
+                <div class="case-metrics">
+                    <div class="case-metric">
+                        <div class="case-metric-num">20%</div>
+                        <div class="case-metric-label">Cost Reduction</div>
+                    </div>
+                    <div class="case-metric">
+                        <div class="case-metric-num">15%</div>
+                        <div class="case-metric-label">Patient Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions">
+    <div class="section-inner">
+        <div style="text-align:center"><span class="section-label">Solutions</span></div>
+        <h2 class="section-title">Tailored for Your Scale</h2>
+        <p class="section-sub">Whether you're modernizing a single data center or managing global infrastructure, Welo has a solution that fits.</p>
+        <div class="solutions-grid">
+            <div class="solution-card">
+                <div class="solution-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3H21m-3.75 3H21"/></svg>
+                </div>
+                <h3>Infrastructure Essentials</h3>
+                <p>Core hardware procurement and installation for growing businesses building their first data center presence.</p>
+                <ul class="solution-features">
+                    <li>Server &amp; storage procurement</li>
+                    <li>Network design &amp; deployment</li>
+                    <li>Rack &amp; power planning</li>
+                    <li>Standard support (business hours)</li>
+                </ul>
+                <a href="#" class="btn btn-outline" style="width:100%;text-align:center;">Learn More</a>
+            </div>
+            <div class="solution-card featured">
+                <div class="solution-badge">Most Popular</div>
+                <div class="solution-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z"/></svg>
+                </div>
+                <h3>Managed Data Center</h3>
+                <p>Full-service data center management with proactive monitoring, optimization, and 24/7 dedicated support.</p>
+                <ul class="solution-features">
+                    <li>Everything in Essentials</li>
+                    <li>24/7 proactive monitoring</li>
+                    <li>Performance optimization</li>
+                    <li>Hybrid cloud integration</li>
+                    <li>Dedicated account manager</li>
+                </ul>
+                <a href="#" class="btn btn-primary" style="width:100%;text-align:center;">Contact Sales</a>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+                </div>
+                <h3>Enterprise Global</h3>
+                <p>Multi-site infrastructure strategy with global reach, custom SLAs, and white-glove professional services.</p>
+                <ul class="solution-features">
+                    <li>Everything in Managed</li>
+                    <li>Multi-site orchestration</li>
+                    <li>Custom SLA guarantees</li>
+                    <li>Disaster recovery &amp; failover</li>
+                    <li>Strategic IT consulting</li>
+                </ul>
+                <a href="#" class="btn btn-outline" style="width:100%;text-align:center;">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="alt-bg">
+    <div class="section-inner">
+        <div style="text-align:center"><span class="section-label">Testimonials</span></div>
+        <h2 class="section-title">Trusted by IT Leaders</h2>
+        <p class="section-sub">Hear from the teams that rely on Welo to power their critical infrastructure.</p>
+        <div class="testimonials">
+            <div class="testimonial">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;Welo&rsquo;s data center team migrated our entire infrastructure with zero downtime. Their planning and execution were flawless.&rdquo;</p>
+                <div class="testimonial-footer">
+                    <div class="testimonial-avatar" style="background:#0066FF;">JR</div>
+                    <div>
+                        <div class="testimonial-author">James Reeves</div>
+                        <div class="testimonial-role">CTO, Apex Financial Group</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;The custom CRM implementation transformed how we engage customers. Sales are up 30% and our team finally has a single source of truth.&rdquo;</p>
+                <div class="testimonial-footer">
+                    <div class="testimonial-avatar" style="background:#00838F;">LT</div>
+                    <div>
+                        <div class="testimonial-author">Linda Torres</div>
+                        <div class="testimonial-role">VP Operations, Meridian Retail</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;Since partnering with Welo, our patient management costs dropped 20% and satisfaction scores have never been higher. A true technology partner.&rdquo;</p>
+                <div class="testimonial-footer">
+                    <div class="testimonial-avatar" style="background:#2E7D32;">DK</div>
+                    <div>
+                        <div class="testimonial-author">Dr. Karen Mitchell</div>
+                        <div class="testimonial-role">CIO, Fortis Health Systems</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+    <h2>Ready to Modernize Your Infrastructure?</h2>
+    <p>Let Welo design an IT solution tailored to your business. Our experts are ready to help you plan, build, and manage the infrastructure that powers your growth.</p>
+    <div class="btn-group">
+        <a href="#" class="btn btn-primary">Schedule a Consultation</a>
+        <a href="#" class="btn btn-ghost">Download Solutions Brief</a>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <a href="#" class="logo" style="font-size:1.4rem;">welo</a>
+            <p>Premier IT solutions and services for the modern enterprise. Specializing in cutting-edge hardware and comprehensive data center management.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Solutions</h4>
+            <a href="#">Data Center Hardware</a>
+            <a href="#">Managed Services</a>
+            <a href="#">Cloud &amp; Hybrid</a>
+            <a href="#">Custom Software</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Case Studies</a>
+            <a href="#">Blog</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">Contact Us</a>
+            <a href="#">System Status</a>
+            <a href="#">Security</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Welo, Inc. All rights reserved. &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Service &nbsp;|&nbsp; SOC 2 Certified
+    </div>
+</footer>
+
+<!-- Embedded Service Deployment -->
+<script type='text/javascript'>
+    function initEmbeddedMessaging() {
+        try {
+            embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+            embeddedservice_bootstrap.init(
+                '00DQS000001elhB',
+                'Welo_Web_Github_2',
+                'https://orgfarm-db3e3ab93f.test2.my.pc-rnd.site.com/ESWWeloWebGithub21780012095458',
+                {
+                    scrt2URL: 'https://orgfarm-db3e3ab93f.test2.my.pc-rnd.salesforce-scrt.com'
+                }
+            );
+        } catch (err) {
+            console.error('Error loading Embedded Messaging: ', err);
+        }
+    };
+</script>
+<script type='text/javascript' src='https://orgfarm-db3e3ab93f.test2.my.pc-rnd.site.com/ESWWeloWebGithub21780012095458/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+</body>
+</html>
